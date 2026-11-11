@@ -9,16 +9,12 @@
     <body>
         <header>
             <img src="./logo.png" alt="ЖурналКофе">
-            <div class="language-switcher">
-                <button type="button">RU</button>
-                <button type="button">EN</button>
-            </div>
         </header>
         <main>
             <div class="login-card">
                 <h1>Вход</h1>
-                <button type="button">Войти с помощью Google</button>
-                <button type="button">Войти с помощью Apple</button>
+                <button type="button" class="social-button"><img src="./google_logo.png" alt="">Войти с помощью Google</button>
+                <button type="button" class="social-button"><img src="./apple_logo.png" alt="">Войти с помощью Apple</button>
                 <p class="login-divider">или</p>
                 <form>
                     <label class="visually-hidden" for="login">Эл. почта или номер телефона</label>
@@ -35,6 +31,14 @@
                 </form>
             </div>
         </main>
-        <footer></footer>
+        <footer>
+            <div class="footer-brand">
+                <img src="./logo_dark.png" alt="ЖурналКофе_темный">
+                <p>© 2026</p>
+            </div>
+            <a href="#">О проекте</a>
+            <a href="#">Политика конфиденциальности</a>
+            <button type="button" class="language-button">Язык</button>
+        </footer>
     </body>
 </html>

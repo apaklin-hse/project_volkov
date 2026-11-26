@@ -4,7 +4,8 @@
         <meta charset="UTF-8"> <!--Кодировка для поддержки русского, англ. и др. языков-->
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Отображение на моб. устройствах-->
         <title>Вход - ЖурналКофе</title>
-        <link rel="stylesheet" href="./styles.css"> 
+        <link rel="stylesheet" href="./styles.css">
+        <script src="./index.js" defer></script>
     </head>
     <body>
         <header>
@@ -19,9 +20,14 @@
                 <form>
                     <label class="visually-hidden" for="login">Эл. почта или номер телефона</label>
                     <input id="login" type="text" name="login" placeholder="Эл. почта или номер телефона">
+                    <p id="login-error"></p>
 
                     <label class="visually-hidden" for="password">Пароль</label>
-                    <input id="password" type="password" name="password" placeholder="Пароль">
+                    <div class="password-wrapper">
+                        <input id="password" type="password" name="password" placeholder="Пароль">
+                        <button type="button" aria-label="Показать пароль"><img src="./password-logo.png" alt=""></button>
+                    </div>
+                    <p id="password-error"></p>
                     <a href="#" class="forgot-password">Забыли пароль?</a>
 
                     <input id="check" type="checkbox" name="remember" value="yes">

@@ -175,3 +175,19 @@ h1 {
 .language-button:hover {
     text-decoration: underline;
 }
+
+.password-wrapper {
+    position: relative; /*делаем элемент "точкой отсчета" для вложенных элементов с позицией absolute*/
+}
+
+.password-wrapper button {
+    position: absolute; 
+    right: 10px; /*отступ справа*/
+    top: 50%; /*смещаем верх кнопки к середине*/
+    transform: translateY(-50%); /*центрируем по вертикали (на половину от высоты иконки)*/
+}
+
+.password-wrapper img {
+    width: 20px;
+    height: auto;
+}

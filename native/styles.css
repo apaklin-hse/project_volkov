@@ -10,16 +10,6 @@ header {
     align-items: center; /* выравниваем их по вертикальному центру */
 }
 
-.language-switcher button {
-    font-weight: bold;
-    background-color: #A46B46;
-    color: white;
-    border: 1px solid white;
-    border-radius: 8px;
-    padding: 8px 8px;
-    cursor: pointer;
-}
-
 body {
     margin: 0;
     min-height: 100vh;
@@ -70,6 +60,17 @@ main {
 .forgot-password {
     display: block;
     text-align: right;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.forgot-password {
+    text-decoration: underline;
 }
 
 button[type="submit"] {
@@ -83,6 +84,11 @@ button[type="submit"] {
     margin-top: 12px;
     color: white;
     font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #805033;
 }
 
 .social-button {
@@ -163,19 +169,6 @@ h1 {
     margin-top: 0;
 }
 
-.language-button {
-    background: none;
-    border: none;
-    padding: 0;
-    font: inherit; /*берем шрифт и размер текста родителя (footer)*/
-    color: inherit; /*берем цвет родителя*/
-    cursor: pointer;
-}
-
-.language-button:hover {
-    text-decoration: underline;
-}
-
 .password-wrapper {
     position: relative; /*делаем элемент "точкой отсчета" для вложенных элементов с позицией absolute*/
 }
@@ -190,4 +183,128 @@ h1 {
 .password-wrapper img {
     width: 20px;
     height: auto;
+}
+
+#login-error:not(:empty) {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.message-error {
+    color: #9F2424;
+    background-color: #FCE9E8;
+}
+
+.message-success {
+    color: #236B3A;
+    background-color: #E7F5EB;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#aboutButton,
+#privacyButton {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: #888888;
+    cursor: pointer;
+}
+
+#aboutButton:hove,
+#privacyButton:hover {
+    text-decoration: underline;
+}
+
+dialog {
+    width: 420px;
+    max-width: 90%;
+    box-sizing: border-box;
+    padding: 30px;
+    border: 2px solid #E3D8CE;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+dialog h2 {
+    margin-top: 0;
+    color: #000000;
+}
+
+dialog button {
+    background-color: #A46B46;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/*снежинки*/
+#snowfall {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#snowfall span {
+    position: absolute;
+    top: -30px;
+    color: #B5CEDD;
+    opacity: 0.8;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(15px, 27vh) rotate(90deg);
+    }
+
+    50% {
+        transform: translate(-10px, 55vh) rotate(180deg);
+    }
+
+    75% {
+        transform: translate(20px, 82vh) rotate(270deg);
+    }
+
+    100% {
+        transform: translate(0, 110vh) rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 15px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
 }

@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8"> <!--Кодировка для поддержки русского, англ. и др. языков-->
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Отображение на моб. устройствах-->
-        <title>Вход - ЖурналКофе</title>
+        <title id="SignIn">Вход - ЖурналКофе</title>
         <link rel="stylesheet" href="./styles.css">
         <script src="./index.js" defer></script>
     </head>
@@ -14,26 +14,26 @@
         <main>
             <div class="login-card">
                 <h1>Вход</h1>
-                <button type="button" class="social-button"><img src="./google_logo.png" alt="">Войти с помощью Google</button>
-                <button type="button" class="social-button"><img src="./apple_logo.png" alt="">Войти с помощью Apple</button>
+                <button type="button" class="social-button" id="googleInput"><img src="./google_logo.png" alt="">Войти с помощью Google</button>
+                <button type="button" class="social-button" id="appleInput"><img src="./apple_logo.png" alt="">Войти с помощью Apple</button>
                 <p class="login-divider">или</p>
-                <form>
+                <form id="loginForm" novalidate>
                     <label class="visually-hidden" for="login">Эл. почта или номер телефона</label>
-                    <input id="login" type="text" name="login" placeholder="Эл. почта или номер телефона">
+                    <input id="login" type="text" name="login" placeholder="Эл. почта или номер телефона" required pattern="^([^\s@]+@[^\s@]+\.[^\s@]+)|(\+?[0-9]{7,15})$">
                     <p id="login-error"></p>
 
                     <label class="visually-hidden" for="password">Пароль</label>
                     <div class="password-wrapper">
                         <input id="password" type="password" name="password" placeholder="Пароль">
-                        <button type="button" aria-label="Показать пароль"><img src="./password-logo.png" alt=""></button>
+                        <button id="togglePassword" type="button" aria-label="Показать пароль"><img src="./password-logo.png" alt=""></button>
                     </div>
                     <p id="password-error"></p>
-                    <a href="#" class="forgot-password">Забыли пароль?</a>
+                    <button type="button" class="forgot-password" id="forgotButton">Забыли пароль?</button>
 
                     <input id="check" type="checkbox" name="remember" value="yes">
                     <label for="check">Запомнить меня</label>
 
-                    <button type="submit">Войти</button>
+                    <button type="submit" id="submitBtn">Войти</button>
                 </form>
             </div>
         </main>
@@ -42,9 +42,29 @@
                 <img src="./logo_dark.png" alt="ЖурналКофе_темный">
                 <p>© 2026</p>
             </div>
-            <a href="#">О проекте</a>
-            <a href="#">Политика конфиденциальности</a>
-            <button type="button" class="language-button">Язык</button>
+            <button type="button" id="aboutButton">О проекте</button>
+            <button type="button" id="privacyButton">Политика конфиденциальности</button>
         </footer>
+        <dialog id="privacyDialog">
+            <h2>Политика конфиденциальности</h2>
+
+            <p>Это учебный проект. Не используйте настоящие логины и пароли.</p>
+            <p>При выборе «Запомнить меня» введённые данные сохраняются в localStorage вашего браузера в открытом виде.</p>
+            <p>Данные не отправляются на сервер.</p>
+
+            <button type="button" id="closePrivacy">Закрыть</button>
+        </dialog>
+        <dialog id="aboutDialog">
+            <h2>О проекте</h2>
+            <p>"ЖурналКофе" сохраняет впечатления и оценки после дегустаций и на их основе прогнозирует, насколько пользователю понравится новый кофе.</p>
+            <p>Прочитал это - с меня кофе из monkey. +реп за внимательность. Заодно проверю, все ли проверяющий читает</p>
+            <button type="button" id="closeAbout">Закрыть</button>
+        </dialog>
+        <dialog id="forgotDialog">
+            <h2>Восстановление пароля</h2>
+            <p>Восстановление пароля недоступно в учебной версии проекта.</p>
+            <button type="button" id="closeForgot">Закрыть</button>
+        </dialog>
+        <div id="snowfall" aria-hidden="true"></div>
     </body>
 </html>

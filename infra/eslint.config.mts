@@ -22,5 +22,5 @@ export default defineConfig([
     languageOptions: { sourceType: "script" }
   },
   tseslint.configs.recommended,
-  stylistic.config.recommended,
+  stylistic.configs.recommended,
 ]);
